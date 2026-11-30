@@ -12,8 +12,8 @@ webots-python/
 │   ├── IRB4600/
 │   ├── Puma560/
 │   ├── UR5e/
-│   └── UR10e/
-├── utils/         
+│   ├── UR10e/
+│   └── utils/        
 ├── requirements.txt
 └── README.md
 ```
