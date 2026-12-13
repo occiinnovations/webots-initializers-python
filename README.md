@@ -13,6 +13,8 @@ webots-python/
 │   ├── Puma560/
 │   ├── UR5e/
 │   ├── UR10e/
+│   ├── youBot/
+│   │
 │   └── utils/        
 ├── requirements.txt
 └── README.md
@@ -37,7 +39,17 @@ Using VS Code lets you run and debug with F5, and makes it possible to use libra
 3. Save the world (`Ctrl + S`) and press **Play** in Webots.
 4. Add a `.vscode/launch.json` configuration pointing `WEBOTS_HOME`, `PYTHONPATH`, and `PATH` to your Webots installation (See the snippet below)
 
-5. Open any starter template in `src/` inside VS Code and press **`F5`** to connect and run immediately. Make sure it is the same robot as the template.
+5. Open any starter template in `src/` inside VS Code and press **`F5`** to run. Make sure it is the same robot as the template to ensure proper variable names.
+
+6. When you are done with a robot or controller, it may be optimal to enter the **command below** into your terminal to prevent old connections in your project.
+
+Otherwise, Webots may refuse to connect to the controller.
+
+```bash
+taskkill /F /IM python.exe
+```
+
+Ensure you are in the correct folder before running.
 
 ## JSON Template
 
