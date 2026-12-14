@@ -8,11 +8,11 @@ timestep = int(my_robot.getBasicTimeStep())
 ARM = {
 
     1: [my_robot.getDevice("shoulder_pan_joint"), my_robot.getDevice("shoulder_pan_joint_sensor")],
-    2: [my_robot.getDevice("elbow_joint"), my_robot.getDevice("elbow_joint")],
-    3: [my_robot.getDevice("shoulder_lift_joint_sensor"), my_robot.getDevice("shoulder_lift_joint_sensor")],
+    2: [my_robot.getDevice("elbow_joint"), my_robot.getDevice("elbow_joint_sensor")],
+    3: [my_robot.getDevice("shoulder_lift_joint"), my_robot.getDevice("shoulder_lift_joint_sensor")],
     4: [my_robot.getDevice("wrist_1_joint"), my_robot.getDevice("wrist_1_joint_sensor")],
     5: [my_robot.getDevice("wrist_2_joint"), my_robot.getDevice("wrist_2_joint_sensor")],
-    5: [my_robot.getDevice("wrist_3_joint"), my_robot.getDevice("wrist_3_joint_sensor")]
+    6: [my_robot.getDevice("wrist_3_joint"), my_robot.getDevice("wrist_3_joint_sensor")]
 
 }
 
