@@ -1,4 +1,3 @@
-import math
 from controller import Robot
 
 my_robot = Robot()
