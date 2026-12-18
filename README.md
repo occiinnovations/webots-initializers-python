@@ -7,16 +7,25 @@ Python starter templates and utilities for URDF robots in Webots. Built to elimi
 ## File Directory
 
 ```text
-webots-python/        
-├── src/          
+webots-python/
+├── .github/
+├── .vscode/
+├── src/
 │   ├── IRB4600/
 │   ├── Puma560/
 │   ├── UR5e/
 │   ├── UR10e/
-│   ├── youBot/
-│   │
-│   └── utils/        
-├── requirements.txt
+│   ├── utils/
+│   │   ├── weeping_bot/
+│   │   │   ├── cv_logic.py
+│   │   │   ├── main.py
+│   │   │   └── TEST_ur10e_weeping_bot.py
+│   │   ├── opencv_util.py
+│   │   └── xml_parser_util.py
+│   └── youBot/
+├── .gitignore
+├── LICENSE
+├── pyproject.toml
 └── README.md
 ```
 
@@ -50,6 +59,38 @@ taskkill /F /IM python.exe
 ```
 
 Ensure you are in the correct folder before running.
+
+## Data Structure
+
+Newly implemented is the utilization of a multimap, or in other words, a 'dictionary of lists'. This is to make accessing motors and sensors easier.
+
+Demonstrated below is the dictionary utilized for the UR10e template. Accessing each motor or sensor merely requires the dictionary name and two indices.
+
+```python
+ARM = {
+
+    1: [my_robot.getDevice("shoulder_pan_joint"), my_robot.getDevice("shoulder_pan_joint_sensor")],
+    2: [my_robot.getDevice("elbow_joint"), my_robot.getDevice("elbow_joint_sensor")],
+    3: [my_robot.getDevice("shoulder_lift_joint"), my_robot.getDevice("shoulder_lift_joint_sensor")],
+    4: [my_robot.getDevice("wrist_1_joint"), my_robot.getDevice("wrist_1_joint_sensor")],
+    5: [my_robot.getDevice("wrist_2_joint"), my_robot.getDevice("wrist_2_joint_sensor")],
+    6: [my_robot.getDevice("wrist_3_joint"), my_robot.getDevice("wrist_3_joint_sensor")]
+
+}
+
+example_motor = ARM[1][0]  
+```
+
+## Weeping Bot
+
+This is a fun module I implemented to experiment with the advantages of extern controllers. The core idea behind it is inspired by the Weeping Angles from Dr Who.
+
+```python
+threading.Thread(target=cvl.start_camera, daemon=True).start() # cvl is 'cv_logic.py'
+mpy.activate_weep(ARM) # mpy is 'main.py'
+```
+
+Utilizing the new dictionary structure I implemented for the motors, the module uses threads to trigger an oscillation of the motors. This oscillation triggers when the user looks away from their webcam.
 
 ## JSON Template
 
