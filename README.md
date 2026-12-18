@@ -9,7 +9,6 @@ Python starter templates and utilities for URDF robots in Webots. Built to elimi
 ```text
 webots-python/
 ├── .github/
-├── .vscode/
 ├── src/
 │   ├── IRB4600/
 │   ├── Puma560/
@@ -25,8 +24,8 @@ webots-python/
 │   └── youBot/
 ├── .gitignore
 ├── LICENSE
-├── pyproject.toml
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ## Quick Start
@@ -54,6 +53,8 @@ Using VS Code lets you run and debug with F5, and makes it possible to use libra
 
 Otherwise, Webots may refuse to connect to the controller.
 
+`**Windows**`
+
 ```bash
 taskkill /F /IM python.exe
 ```
@@ -69,6 +70,8 @@ Demonstrated below is the dictionary utilized for the UR10e template. Accessing 
 ```python
 ARM = {
 
+    # {Joint Index} : [ {"motor"} , {"sensor"} ]
+
     1: [my_robot.getDevice("shoulder_pan_joint"), my_robot.getDevice("shoulder_pan_joint_sensor")],
     2: [my_robot.getDevice("elbow_joint"), my_robot.getDevice("elbow_joint_sensor")],
     3: [my_robot.getDevice("shoulder_lift_joint"), my_robot.getDevice("shoulder_lift_joint_sensor")],
@@ -78,12 +81,12 @@ ARM = {
 
 }
 
-example_motor = ARM[1][0]  
+example_motor = ARM[1][0] = "shoulder_pan_joint" 
 ```
 
 ## Weeping Bot
 
-This is a fun module I implemented to experiment with the advantages of extern controllers. The core idea behind it is inspired by the Weeping Angles from Dr Who.
+This is a fun module I implemented to experiment with the advantages of extern controllers. The core idea behind it is inspired by the Weeping Angels from Doctor Who.
 
 ```python
 threading.Thread(target=cvl.start_camera, daemon=True).start() # cvl is 'cv_logic.py'
