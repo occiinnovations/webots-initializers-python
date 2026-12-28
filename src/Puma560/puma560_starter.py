@@ -1,49 +1,25 @@
-import math
 from controller import Robot
 
-robot = Robot()
-timestep = int(robot.getBasicTimeStep())
+my_robot = Robot()
+timestep = int(my_robot.getBasicTimeStep())
 
-# Base Joint
-ACT1 = robot.getDevice("joint1")
+ARM = {
+    1: [my_robot.getDevice("joint1"), my_robot.getDevice("sens1")],
+    2: [my_robot.getDevice("joint2"), my_robot.getDevice("sens2")],
+    3: [my_robot.getDevice("joint3"), my_robot.getDevice("sens3")],
+    4: [my_robot.getDevice("joint4"), my_robot.getDevice("sens4")],
+    5: [my_robot.getDevice("joint5"), my_robot.getDevice("sens5")],
+    6: [my_robot.getDevice("joint6"), my_robot.getDevice("sens6")]
+}
 
-# Arm Joints
-ACT2 = robot.getDevice("joint2")
-ACT3 = robot.getDevice("joint3")
-ACT4 = robot.getDevice("joint4")
-ACT5 = robot.getDevice("joint5")
+for a_link in ARM.values():
+    try:
+        a_link[1].enable(timestep)
+    except:
+        print(f"Couldn't process {a_link[1]}")
+print("Arm Done")
 
-# End Effector
-ACT6 = robot.getDevice("joint6")
-
-# Sensors
-SENS1 = robot.getDevice("sens1")
-SENS2 = robot.getDevice("sens2")
-SENS3 = robot.getDevice("sens3")
-SENS4 = robot.getDevice("sens4")
-SENS5 = robot.getDevice("sens5")
-SENS6 = robot.getDevice("sens6")
-
-# Timestep
-timestep = int(robot.getBasicTimeStep())
-SENS1.enable(timestep)
-SENS2.enable(timestep)
-SENS3.enable(timestep)
-SENS4.enable(timestep)
-SENS5.enable(timestep)
-SENS6.enable(timestep)
-
-# Connection Confirmation
-ACTlist = [ACT1, ACT2, ACT3, ACT4, ACT5, ACT6]
-SENSlist = [SENS1, SENS2, SENS3, SENS4, SENS5, SENS6]
-
-if all(ACTlist) and all(SENSlist):
-    print("Connection Success! Enjoy.")
-
+# Simulation Loop
+while my_robot.step(timestep) != -1:
     # Place Code Here:
-    ACT1.setVelocity(0.1)
-    ACT1.setPosition(0.5)
-
-# Important
-while robot.step(timestep) != -1:
     pass
