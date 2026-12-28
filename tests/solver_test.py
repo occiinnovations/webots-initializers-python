@@ -26,7 +26,7 @@ PUMA560_DH = [
 
 def test_parser_integration():
     urdf_path = Path(__file__).parent.parent / "src" / \
-        "collections_urdf" / "puma560.urdf"
+        "collections_urdf" / "PUMA560.urdf"
     robot_data = parse_xml(str(urdf_path))
 
     assert robot_data["joint_count"] > 0
