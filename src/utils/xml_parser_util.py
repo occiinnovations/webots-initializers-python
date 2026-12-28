@@ -16,12 +16,15 @@ def parse_xml(file_path):
         joint_names = []
         link_names = []
         joint_axes = []
+        joint_limits = []
+        joint_types = []
 
         joint_grabber = root.findall('joint')
         for joint in joint_grabber:
 
             joint_count += 1
             joint_names.append(joint.get('name'))
+            joint_types.append(joint.get('type'))
 
             axis = joint.find('axis')
             if axis is not None and axis.get('xyz') is not None:
@@ -30,6 +33,17 @@ def parse_xml(file_path):
             else:
                 # Default axis if not specified
                 joint_axes.append([0.0, 0.0, 0.0])
+
+            limit = joint.find('limit')
+            if limit is not None:
+                joint_limits.append({
+                    'lower': float(limit.get('lower', 0)),
+                    'upper': float(limit.get('upper', 0)),
+                    'effort': float(limit.get('effort', 0)),
+                    'velocity': float(limit.get('velocity', 0))
+                })
+            else:
+                joint_limits.append(None)
 
         link_grabber = root.findall('link')
         for link in link_grabber:
@@ -45,7 +59,9 @@ def parse_xml(file_path):
             link_names=link_names,
             joint_count=joint_count,
             link_count=link_count,
-            joint_axes=joint_axes
+            joint_axes=joint_axes,
+            joint_limits=joint_limits,
+            joint_types=joint_types
         )
 
     except FileNotFoundError:
