@@ -9,12 +9,17 @@ Python starter templates and utilities for URDF robots in Webots. Built to elimi
 ```text
 webots-python/
 ├── .github/
+├── collections_urdf/
+│   ├── jaka_zu5.urdf
+│   ├── puma560.urdf
+│   └── rvfr.urdf
 ├── src/
 │   ├── IRB4600/
 │   ├── Puma560/
 │   ├── UR5e/
 │   ├── UR10e/
 │   ├── utils/
+│   │   ├── __init__.py
 │   │   ├── weeping_bot/
 │   │   │   ├── cv_logic.py
 │   │   │   ├── main.py
@@ -22,6 +27,8 @@ webots-python/
 │   │   ├── opencv_util.py
 │   │   └── xml_parser_util.py
 │   └── youBot/
+├── tests/
+│   └── parse_test.py
 ├── .gitignore
 ├── LICENSE
 ├── README.md
